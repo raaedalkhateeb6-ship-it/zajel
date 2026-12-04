@@ -31,7 +31,7 @@ plugins {
 // build that cannot tell them apart fails loudly instead of guessing.
 val versionTagOverride: String? =
     providers
-        .gradleProperty("columbaVersionTag")
+        .gradleProperty("VersionTag")
         .orNull
         ?.trim()
         ?.takeIf { it.isNotEmpty() }
@@ -119,7 +119,7 @@ fun versionTagAtHead(): String {
             .filter { versionTagPattern.matches(it) }
     check(versionTags.size <= 1) {
         "Ambiguous release tag at HEAD: ${versionTags.joinToString(", ")}. " +
-            "Pass -PcolumbaVersionTag=<tag> (CI passes the triggering tag)."
+            "Pass -PVersionTag=<tag> (CI passes the triggering tag)."
     }
     return versionTags.singleOrNull() ?: throw NoSuchElementException("HEAD is not tagged")
 }
@@ -168,8 +168,8 @@ fun getReproducibleBuildTimestamp(): Long {
 }
 
 val (versionCodeValue, versionNameValue) = getVersionFromTag()
-val versionCodeOverride = providers.gradleProperty("columbaVersionCode").orNull?.toIntOrNull()
-val versionNameOverride = providers.gradleProperty("columbaVersionName").orNull
+val versionCodeOverride = providers.gradleProperty("VersionCode").orNull?.toIntOrNull()
+val versionNameOverride = providers.gradleProperty("VersionName").orNull
 
 android {
     namespace = "network.columba.app"
@@ -234,12 +234,12 @@ android {
             // app_name lives on the flavor (not the release buildType) so each
             // backend gets its own label. The debug buildType still overrides
             // this with "columbatest" for instrumentation.
-            resValue("string", "app_name", "Columba (Kotlin)")
+            resValue("string", "app_name", "Zajel (Kotlin)")
             buildConfigField("String", "RNS_IMPL", "\"kotlin\"")
         }
         create("pythonBackend") {
             dimension = "rnsImpl"
-            resValue("string", "app_name", "Columba")
+            resValue("string", "app_name", "Zajel")
             buildConfigField("String", "RNS_IMPL", "\"python\"")
         }
     }
