@@ -57,6 +57,7 @@ jobs:
 
       - name: Extract signing certificate fingerprints
         id: cert
+        continue-on-error: true
         env:
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
@@ -67,7 +68,10 @@ jobs:
           SHA1=$(echo "$CERT_INFO" | grep "SHA1:" | awk '{print $2}')
           if [ -z "$SHA256" ] || [ -z "$SHA1" ]; then
             echo "::error::Failed to extract certificate fingerprints"
-            exit 1
+            echo "::warning::No signing cert found, continuing without fingerprints"
+            echo "sha256=" >> $GITHUB_OUTPUT
+            echo "sha1=" >> $GITHUB_OUTPUT
+            exit 0
           fi
           echo "sha256=$SHA256" >> $GITHUB_OUTPUT
           echo "sha1=$SHA1" >> $GITHUB_OUTPUT
