@@ -140,7 +140,7 @@ jobs:
 
       - name: Generate SHA256 checksums
         run: |
-          for apk in columba-*.apk; do
+          for apk in -*.apk; do
             sha256sum "$apk" > "${apk}.sha256"
           done
           echo "✓ Generated SHA256 checksums"
@@ -149,7 +149,7 @@ jobs:
         id: sha256
         run: |
           CHECKSUMS=""
-          for checksum_file in columba-*.apk.sha256; do
+          for checksum_file in -*.apk.sha256; do
             CHECKSUMS="${CHECKSUMS}$(cat "$checksum_file")\n"
           done
           echo "checksums<<EOF" >> $GITHUB_OUTPUT
@@ -197,19 +197,19 @@ jobs:
             The kotlin version may yield better battery life depending on your device, and comes in a smaller apk due to not requiring a python runtime.
 
             **Python backend — by architecture (with crash reporting):**
-            - `columba-official-rns-py-armeabi-v7a.apk` — Older 32-bit ARM phones (armeabi-v7a)
-            - `columba-official-rns-py-arm64-v8a.apk` — Most modern Android phones (arm64-v8a)
-            - `columba-official-rns-py-x86_64.apk` — Chromebooks & emulators (x86_64)
-            - `columba-official-rns-py-universal.apk` — Universal fallback (all architectures)
+            - `-official-rns-py-armeabi-v7a.apk` — Older 32-bit ARM phones (armeabi-v7a)
+            - `-official-rns-py-arm64-v8a.apk` — Most modern Android phones (arm64-v8a)
+            - `-official-rns-py-x86_64.apk` — Chromebooks & emulators (x86_64)
+            - `-official-rns-py-universal.apk` — Universal fallback (all architectures)
 
             **Kotlin backend — by architecture (with crash reporting):**
-            - `columba-EXPERIMENTAL-reticulum-kt-armeabi-v7a.apk` — Older 32-bit ARM phones (armeabi-v7a)
-            - `columba-EXPERIMENTAL-reticulum-kt-arm64-v8a.apk` — Most modern Android phones (arm64-v8a)
-            - `columba-EXPERIMENTAL-reticulum-kt-x86_64.apk` — Chromebooks & emulators (x86_64)
-            - `columba-EXPERIMENTAL-reticulum-kt-universal.apk` — Universal fallback (all architectures)
+            - `-EXPERIMENTAL-reticulum-kt-armeabi-v7a.apk` — Older 32-bit ARM phones (armeabi-v7a)
+            - `-EXPERIMENTAL-reticulum-kt-arm64-v8a.apk` — Most modern Android phones (arm64-v8a)
+            - `-EXPERIMENTAL-reticulum-kt-x86_64.apk` — Chromebooks & emulators (x86_64)
+            - `-EXPERIMENTAL-reticulum-kt-universal.apk` — Universal fallback (all architectures)
 
             **Telemetry variants:**
-            Each APK above also has a matching `-no-sentry` variant (e.g. `columba-official-rns-py-arm64-v8a-no-sentry.apk`) without crash reporting for maximum privacy. Sentry collects stack traces when Columba encounters errors
+            Each APK above also has a matching `-no-sentry` variant (e.g. `-official-rns-py-arm64-v8a-no-sentry.apk`) without crash reporting for maximum privacy. Sentry collects stack traces when Columba encounters errors
             and provides helpful information to the developer to improve Columba, but is hosted at sentry.io, and is thus not the maximum privacy option.
 
             > **Not sure which to pick?** Most Android phones use **arm64-v8a**. If unsure, use the **universal** APK.
@@ -246,7 +246,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: app-release-${{ steps.sha.outputs.sha }}
-          path: columba-*.apk
+          path: **/*.apk
           # Short retention: these also attach to the prerelease (which doesn't
           # count toward Actions storage). 1 day keeps them handy for a quick
           # download (e.g. sideloading to a phone) without piling up the quota.
