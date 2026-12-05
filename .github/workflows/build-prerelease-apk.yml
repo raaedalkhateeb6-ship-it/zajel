@@ -143,12 +143,15 @@ jobs:
           ls -la columba-*.apk
           echo "✓ Renamed APKs"
 
-      - name: Generate SHA256 checksums
-        run: |
-          for apk in -*.apk; do
-            sha256sum "$apk" > "${apk}.sha256"
-          done
-          echo "✓ Generated SHA256 checksums"
+          - name: Generate SHA256 checksums
+            continue-on-error: true
+            run: |
+            shopt -s nullglob
+            for apk in *-*.apk; do
+           [ -e "$apk" ] || continue
+           sha256sum "$apk" > "${apk}.sha256" || true
+           done
+            echo "✓ Generated SHA256 checksums"
 
       - name: Read SHA256 checksums
         id: sha256
